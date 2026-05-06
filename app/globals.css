@@ -1,0 +1,554 @@
+/**
+ * app/globals.css
+ * Sistema de diseño global de la aplicación.
+ *
+ * Contenido:
+ * 1. Variables CSS (colores, radios, transiciones) — paleta dark premium
+ * 2. Estilos base (body, scrollbar)
+ * 3. Keyframes de animación (shimmer, float, fadeIn, etc.)
+ * 4. Estilos de la tarjeta de crédito (perspectiva 3D, chip, brillo)
+ * 5. Estilos de inputs del formulario (focus glow, error state)
+ * 6. Select personalizado (flecha SVG custom)
+ * 7. Slider de rango premium (thumb con gradiente)
+ * 8. Gender pills (botones tipo toggle con colores dinámicos)
+ * 9. Modal (overlay con blur + animación de entrada)
+ * 10. Glass card (efecto glassmorphism para contenedores)
+ * 11. Botones (primary/secondary con hover effects)
+ * 12. Checkbox custom (gradiente azul al marcar)
+ * 13. Color swatches (selectores circulares de color)
+ * 14. Fondos decorativos (grid pattern, radial glow)
+ * 15. Clases de animación reutilizables (fade-in con delays)
+ */
+
+@import "tailwindcss";
+
+/* ========== VARIABLES DEL SISTEMA DE DISEÑO ========== */
+/* Paleta de colores oscuros profesionales (no negro puro) */
+:root {
+  --bg-deep: #060a13;
+  /* Fondo más profundo de la app */
+  --bg-primary: #0a0e1a;
+  /* Fondo principal */
+  --bg-surface: #111827;
+  /* Superficies elevadas */
+  --bg-elevated: #1a2035;
+  /* Elementos más elevados */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  /* Bordes casi invisibles */
+  --border-active: rgba(59, 130, 246, 0.5);
+  /* Borde activo/focus */
+  --text-primary: #f1f5f9;
+  /* Texto principal */
+  --text-secondary: #94a3b8;
+  /* Texto secundario */
+  --text-muted: #64748b;
+  /* Texto apagado (labels, hints) */
+  --accent-blue: #3b82f6;
+  /* Color de acento principal */
+  --accent-blue-glow: rgba(59, 130, 246, 0.25);
+  /* Glow azul para focus */
+  --accent-red: #ef4444;
+  /* Color de error */
+  --accent-gold: #f59e0b;
+  /* Color dorado (tarjeta Gold) */
+  --accent-pink: #ec4899;
+  /* Color rosa (género femenino) */
+  --radius-sm: 10px;
+  /* Border-radius pequeño */
+  --radius-md: 14px;
+  /* Border-radius mediano (inputs, botones) */
+  --radius-lg: 18px;
+  /* Border-radius grande */
+  --radius-xl: 28px;
+  /* Border-radius extra grande (glass-card) */
+  --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* Transición rápida */
+  --transition-smooth: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* Transición suave */
+  --transition-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Transición con rebote */
+}
+
+/* Configuración de Tailwind v4 — mapea variables a tokens */
+@theme inline {
+  --color-background: var(--bg-deep);
+  --color-foreground: var(--text-primary);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ========== ESTILOS BASE ========== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* Suavizado de fuentes en WebKit */
+  -moz-osx-font-smoothing: grayscale;
+  /* Suavizado de fuentes en Firefox */
+}
+
+/* Scrollbar minimalista */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-elevated);
+  border-radius: 3px;
+}
+
+/* ========== ANIMACIONES (KEYFRAMES) ========== */
+
+/* Brillo que cruza la tarjeta de izquierda a derecha */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-150%) rotate(25deg);
+  }
+
+  100% {
+    transform: translateX(250%) rotate(25deg);
+  }
+}
+
+/* Flotación suave continua de la tarjeta */
+@keyframes floatCard {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Aparición desde abajo con fade */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aparición con escala (para modales) */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fade simple */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Brillo animado del chip de la tarjeta */
+@keyframes chipShine {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Pulso expansivo (no usado actualmente, reservado) */
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* ========== TARJETA DE CRÉDITO ========== */
+
+/* Contenedor con perspectiva para efecto 3D */
+.card-perspective {
+  perspective: 1200px;
+}
+
+/* La tarjeta en sí — flota y tiene transición 3D */
+.credit-card {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+  animation: floatCard 5s ease-in-out infinite;
+  position: relative;
+}
+
+/* Efecto 3D al hacer hover sobre el contenedor */
+.card-perspective:hover .credit-card {
+  transform: rotateY(-8deg) rotateX(4deg) scale(1.03);
+}
+
+/* Pseudo-elemento que crea el brillo shimmer */
+.credit-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: rotate(25deg);
+  animation: shimmer 5s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Chip dorado con brillo metálico animado */
+.card-chip {
+  background: linear-gradient(135deg, #e8d5a3, #c9a94e, #e8d5a3, #c9a94e);
+  background-size: 200% 200%;
+  animation: chipShine 3s ease-in-out infinite;
+}
+
+/* ========== INPUTS DEL FORMULARIO ========== */
+
+/* Estilo base de todos los inputs */
+.form-input {
+  background: rgba(17, 24, 39, 0.5);
+  /* Fondo semi-transparente */
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px 18px;
+  color: var(--text-primary);
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  transition: all var(--transition-smooth);
+  backdrop-filter: blur(8px);
+  /* Efecto glass */
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Estado focus — borde azul con glow */
+.form-input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px var(--accent-blue-glow), 0 0 24px rgba(59, 130, 246, 0.08);
+  background: rgba(17, 24, 39, 0.7);
+}
+
+/* Hover sutil cuando no está en focus */
+.form-input:hover:not(:focus) {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Estado de error — borde rojo con glow rojo */
+.form-input-error {
+  border-color: var(--accent-red) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+}
+
+/* Labels de los campos */
+.form-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  display: block;
+  transition: color var(--transition-fast);
+}
+
+/* Label en estado de error */
+.form-label-error {
+  color: var(--accent-red);
+}
+
+/* ========== SELECT PERSONALIZADO ========== */
+.form-select {
+  background: rgba(17, 24, 39, 0.5);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px 18px;
+  color: var(--text-primary);
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  appearance: none;
+  /* Elimina flecha nativa del navegador */
+  /* Flecha SVG custom como background-image */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.form-select:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px var(--accent-blue-glow);
+}
+
+.form-select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* ========== SLIDER DE RANGO (MONTO DE CRÉDITO) ========== */
+.premium-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--bg-elevated), rgba(59, 130, 246, 0.3));
+  outline: none;
+  cursor: pointer;
+}
+
+/* Thumb del slider (Chrome/Safari) */
+.premium-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  /* Gradiente azul */
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.premium-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 22px rgba(59, 130, 246, 0.7);
+}
+
+/* Thumb del slider (Firefox) */
+.premium-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+  border: none;
+  cursor: pointer;
+}
+
+/* ========== PILLS DE GÉNERO ========== */
+/* Botones tipo pill para selección de género */
+.gender-pill {
+  padding: 10px 22px;
+  border-radius: 50px;
+  border: 2px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.gender-pill:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Pill activo — Hombre (azul) */
+.gender-pill.active-male {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+  color: #60a5fa;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+/* Pill activo — Mujer (rosa) */
+.gender-pill.active-female {
+  border-color: #ec4899;
+  background: rgba(236, 72, 153, 0.12);
+  color: #f472b6;
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.2);
+}
+
+/* Pill activo — Otro (gris) */
+.gender-pill.active-other {
+  border-color: #6b7280;
+  background: rgba(107, 114, 128, 0.15);
+  color: #d1d5db;
+  box-shadow: 0 0 20px rgba(107, 114, 128, 0.15);
+}
+
+/* ========== MODAL (CONTRATO LEGAL) ========== */
+.modal-overlay {
+  animation: fadeIn 250ms ease-out;
+}
+
+/* Fade del overlay */
+.modal-content {
+  animation: fadeInScale 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Entrada con escala */
+
+/* ========== GLASS CARD (GLASSMORPHISM) ========== */
+/* Contenedor con efecto vidrio para el formulario y modal */
+.glass-card {
+  background: rgba(17, 24, 39, 0.35);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+}
+
+/* ========== BOTONES ========== */
+/* Botón primario (Autorizar) — gradiente azul con hover elevado */
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  font-weight: 600;
+  padding: 13px 28px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.35);
+  transform: translateY(-2px);
+  /* Se eleva al hover */
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Vuelve al presionar */
+
+/* Botón secundario (Declinar) — transparente con borde sutil */
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  padding: 13px 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+}
+
+/* ========== CHECKBOX PERSONALIZADO ========== */
+.premium-checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--border-subtle);
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+/* Al marcar — gradiente azul */
+.premium-checkbox:checked {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border-color: #3b82f6;
+}
+
+/* ========== SWATCHES DE COLOR (PERSONALIZACIÓN VISUAL) ========== */
+.color-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.color-swatch:hover {
+  transform: scale(1.15);
+}
+
+.color-swatch.active {
+  border-color: white;
+  box-shadow: 0 0 14px currentColor;
+}
+
+/* ========== FONDOS DECORATIVOS ========== */
+/* Patrón de grid sutil sobre el fondo */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Brillo radial azul decorativo */
+.bg-radial-glow {
+  background: radial-gradient(ellipse at 75% 50%, rgba(59, 130, 246, 0.07) 0%, transparent 55%);
+}
+
+/* ========== CLASES DE ANIMACIÓN REUTILIZABLES ========== */
+.animate-fade-in {
+  animation: fadeInUp 600ms ease-out both;
+}
+
+.animate-delay-1 {
+  animation-delay: 100ms;
+}
+
+.animate-delay-2 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-3 {
+  animation-delay: 300ms;
+}
+
+.animate-delay-4 {
+  animation-delay: 400ms;
+}
+
+.animate-delay-5 {
+  animation-delay: 500ms;
+}
